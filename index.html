@@ -3,82 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMART WATER FACTORY — интерактивная схема</title>
+<title>SMART WATER FACTORY — интерактивный 3D-завод</title>
 <style>
-:root{--bg:#071522;--panel:#0c2030;--line:#13c9f5;--cyan:#39dcff;--green:#27e28a;--muted:#a9c2d2;--yellow:#ffc857}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#173b52 0,#071522 60%);color:#effaff;font:15px/1.45 Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 24px;border-bottom:1px solid #1b536c;background:#061421eF;position:sticky;top:0;z-index:5}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:clamp(18px,3vw,27px)}.sub{color:var(--muted);font-size:13px;margin-top:3px}.live{color:var(--green);font-weight:800;white-space:nowrap}
-main{max-width:1500px;margin:auto;padding:18px}.panel{background:linear-gradient(145deg,#0d2638,#081a29);border:1px solid #16718e;border-radius:15px;box-shadow:0 12px 35px #0005}
-.hero{padding:10px;overflow:hidden}.hero h2{margin:10px 12px;color:#70e5ff;font-size:18px}.factory{width:100%;height:auto;display:block;min-height:250px}
-.flow{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:14px;margin-top:12px}.step{flex:1;min-width:115px;text-align:center;color:#dff8ff;font-weight:700}.step b{display:block;color:var(--cyan);font-size:23px}.arrow{color:#21dfff;font-size:25px}
-.grid{display:grid;grid-template-columns:1.1fr 2fr 1.1fr;gap:12px;margin-top:12px}.card{padding:16px}.card h3{margin:0 0 10px;color:#6fe3ff}.metric{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff19}.metric strong{color:white}.machine{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff19}.ok{color:var(--green);font-weight:bold}.info{color:var(--muted);font-size:13px}
-.controls{display:flex;gap:9px;flex-wrap:wrap;padding:14px;margin-top:12px}button{border:1px solid #2acdf4;background:#103b54;color:white;border-radius:9px;padding:11px 16px;font-weight:bold;font-size:14px;cursor:pointer}button:hover{background:#126180}button.primary{background:#087da4}
-svg text{font-family:Arial,sans-serif}.water{stroke-dasharray:15 13;animation:flow 1s linear infinite}.water2{stroke-dasharray:9 14;animation:flow .8s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}
-.bottle{animation:conveyor 7s linear infinite}.bottle:nth-of-type(2){animation-delay:-1.4s}.bottle:nth-of-type(3){animation-delay:-2.8s}.bottle:nth-of-type(4){animation-delay:-4.2s}.bottle:nth-of-type(5){animation-delay:-5.6s}
-.fill{transform-origin:bottom;animation:fillup 7s ease-in-out infinite}@keyframes fillup{0%,28%{transform:scaleY(.03)}48%,100%{transform:scaleY(1)}}@keyframes conveyor{0%{transform:translateX(0)}100%{transform:translateX(155px)}}
-.pump{transform-origin:540px 300px;animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}@media(max-width:600px){header{padding:13px;align-items:flex-start;flex-direction:column}.live{font-size:12px}main{padding:9px}.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.flow{justify-content:flex-start}.step{min-width:28%}.arrow{display:none}.card{padding:13px}.factory{min-height:0}}
+:root{--bg:#071522;--panel:#0d2638;--line:#1b607b;--cyan:#58dcff;--muted:#a9c2d2;--green:#43e6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#effaff;font:14px Arial,sans-serif}
+header{padding:13px 18px;background:#061421;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:21px;margin:0;letter-spacing:1px}header small{display:block;color:var(--muted);margin-top:4px}
+.live{color:var(--green);font-weight:bold}
+main{max-width:1500px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.viewer{position:relative;min-height:610px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#193d52,#071522 72%)}
+#stage{width:100%;height:610px;display:block}
+.hint{position:absolute;left:12px;top:12px;background:#071522d9;border:1px solid #28647b;padding:9px 11px;border-radius:9px;color:#c7e7f4;pointer-events:none}
+.toolbar{position:absolute;bottom:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+button{background:#123b54;color:#effaff;border:1px solid #2a89a9;border-radius:8px;padding:9px 11px;font-weight:bold;cursor:pointer}
+button:hover,button.active{background:#087da4}button:disabled{opacity:.4;cursor:not-allowed}
+.side{display:flex;flex-direction:column;gap:10px}.panel{background:linear-gradient(145deg,#102d42,#091c2b);border:1px solid var(--line);border-radius:13px;padding:13px}
+.panel h2{font-size:17px;color:var(--cyan);margin:0 0 10px}.panel p{color:#c0d5df;line-height:1.5;margin:6px 0}
+.machine-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.machine-list button{text-align:left;font-size:12px;padding:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#17364b;padding:9px;border-radius:8px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:15px}
+.steps{font-size:12px;color:#c6dbe5;line-height:1.55}.steps div{padding:5px 0;border-bottom:1px solid #ffffff13}
+.footer{max-width:1500px;margin:0 auto;padding:0 12px 14px;color:#91adbd;font-size:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}.viewer{min-height:460px}#stage{height:460px}.side{display:grid;grid-template-columns:1fr 1fr}.side .wide{grid-column:1/-1}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.side{display:flex}.viewer{min-height:400px}#stage{height:400px}.hint{font-size:11px;max-width:70%}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">💧 SMART WATER FACTORY</div><div class="sub">Интерактивная схема линии производства питьевой воды</div></div><div class="live" id="live">● ПРОИЗВОДСТВО РАБОТАЕТ</div></header>
+<header><div><h1>💧 SMART WATER FACTORY</h1><small>Интерактивная 3D-модель линии производства бутилированной воды</small></div><div class="live" id="live">● ЛИНИЯ РАБОТАЕТ</div></header>
 <main>
-<section class="panel hero">
-<h2>3D-подобная визуальная схема оборудования и технологического процесса</h2>
-<svg class="factory" viewBox="0 0 1200 470" role="img" aria-label="Резервуар, фильтры, насос, розлив, укупорка и конвейер">
-<defs>
- <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e7f4f8"/><stop offset=".22" stop-color="#7897a8"/><stop offset=".5" stop-color="#d8e5e9"/><stop offset="1" stop-color="#395667"/></linearGradient>
- <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#bdefff" stop-opacity=".5"/><stop offset="1" stop-color="#007fae" stop-opacity=".18"/></linearGradient>
- <linearGradient id="waterfill" x2="0" y2="1"><stop stop-color="#50e9ff"/><stop offset="1" stop-color="#0076c2"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect x="0" y="0" width="1200" height="470" rx="12" fill="#081b2a"/>
-<path d="M0 390H1200M0 405H1200" stroke="#274b5d" stroke-width="2"/>
-<g opacity=".2" stroke="#4d879c"><path d="M0 70H1200M0 150H1200M0 230H1200M0 310H1200"/><path d="M100 0V390M250 0V390M400 0V390M550 0V390M700 0V390M850 0V390M1000 0V390M1150 0V390"/></g>
-<!-- labels -->
-<g fill="#dff8ff" font-size="17" font-weight="bold"><text x="80" y="38">1. РЕЗЕРВУАР</text><text x="300" y="38">2. ФИЛЬТРАЦИЯ</text><text x="510" y="38">3. НАСОС</text><text x="700" y="38">4. РОЗЛИВ</text><text x="970" y="38">5. УКУПОРКА</text></g>
-<!-- tank -->
-<g><ellipse cx="145" cy="118" rx="72" ry="18" fill="url(#steel)" stroke="#d5f6ff" stroke-width="3"/><path d="M73 118V322Q145 356 217 322V118" fill="url(#tank)" stroke="#b8dce9" stroke-width="4"/><ellipse cx="145" cy="322" rx="72" ry="18" fill="#59798b" stroke="#c9e9f4" stroke-width="3"/><path d="M78 225Q145 213 212 225V319Q145 345 78 319Z" fill="url(#waterfill)" opacity=".82"/><path d="M80 225Q145 212 210 225" stroke="#a9f7ff" stroke-width="3" fill="none"/><rect x="129" y="83" width="32" height="23" rx="5" fill="#607f90"/><path d="M145 80V62" stroke="#b8dce9" stroke-width="8"/><path d="M110 340V370M180 340V370" stroke="#b7cbd4" stroke-width="8"/></g>
-<!-- pipe tank to filters -->
-<path d="M217 260H255V190H286" fill="none" stroke="#147a9b" stroke-width="17"/><path class="water" d="M217 260H255V190H286" fill="none" stroke="#49eaff" stroke-width="5" filter="url(#glow)"/>
-<!-- filters -->
-<g><path d="M286 145H430" stroke="#a9c7d4" stroke-width="10"/><g><rect x="294" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="300" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/><rect x="350" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="356" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/><rect x="406" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="412" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/></g><path d="M286 145V160M331 145V160M387 145V160M443 145V160" stroke="#cce6ee" stroke-width="8"/><path d="M286 332H443" stroke="#9ab9c8" stroke-width="8"/></g>
-<path d="M443 250H485" stroke="#147a9b" stroke-width="17"/><path class="water" d="M443 250H485" stroke="#49eaff" stroke-width="5" fill="none" filter="url(#glow)"/>
-<!-- pump -->
-<g><rect x="484" y="260" width="112" height="65" rx="12" fill="#27475a" stroke="#9dc4d5" stroke-width="3"/><rect x="503" y="215" width="74" height="55" rx="12" fill="#0876b8" stroke="#a9eaff" stroke-width="3"/><circle cx="540" cy="242" r="25" fill="#12364e" stroke="#8ceaff" stroke-width="4"/><g class="pump" stroke="#62e6ff" stroke-width="7"><path d="M540 221V263M519 242H561M525 227L555 257M555 227L525 257"/></g><circle cx="540" cy="242" r="7" fill="#d8fbff"/></g>
-<path d="M596 250H665" stroke="#147a9b" stroke-width="17"/><path class="water" d="M596 250H665" stroke="#49eaff" stroke-width="5" fill="none" filter="url(#glow)"/>
-<!-- filling machine frame -->
-<g><path d="M676 120V345M875 120V345M676 120H875" stroke="url(#steel)" stroke-width="15" fill="none"/><rect x="690" y="135" width="170" height="22" rx="5" fill="#59798b"/><rect x="688" y="335" width="180" height="18" rx="5" fill="#7898a8"/><g fill="#9ccbd9" stroke="#e5fbff" stroke-width="2"><path d="M713 158V208M758 158V208M803 158V208M848 158V208" stroke-width="9"/></g><g fill="#0d90c6"><path d="M708 206H718V245H708ZM753 206H763V245H753ZM798 206H808V245H798ZM843 206H853V245H843Z"/></g></g>
-<!-- conveyor -->
-<rect x="665" y="353" width="510" height="26" rx="8" fill="#38586a" stroke="#9ab8c6" stroke-width="3"/><path d="M680 366H1160" stroke="#a8d4e1" stroke-width="4" stroke-dasharray="14 9"/>
-<!-- bottles animated group -->
-<g class="bottle"><g transform="translate(690 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
-<g class="bottle"><g transform="translate(750 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
-<g class="bottle"><g transform="translate(810 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
-<g class="bottle"><g transform="translate(870 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
-<!-- capper head -->
-<g><path d="M978 118V260M1080 118V260M978 118H1080" stroke="url(#steel)" stroke-width="14" fill="none"/><rect x="1007" y="158" width="45" height="48" rx="7" fill="#708f9e" stroke="#dff7ff" stroke-width="3"/><path d="M1029 205V278" stroke="#d9eff5" stroke-width="10"/><rect x="1016" y="275" width="26" height="13" rx="4" fill="#168bc2" stroke="#d8f8ff" stroke-width="2"/><path d="M995 295H1063" stroke="#5c8295" stroke-width="7"/></g>
-<!-- output cases -->
-<g fill="#23506a" stroke="#6ccfe8" stroke-width="2"><path d="M1090 285H1150V345H1090Z"/><path d="M1090 285L1120 266L1150 285"/></g>
-<g fill="#bceeff" font-size="13"><text x="110" y="410">Приём и хранение</text><text x="310" y="410">Очистка воды</text><text x="500" y="410">Подача воды</text><text x="710" y="410">Наполнение</text><text x="990" y="410">Закрытие крышек</text></g>
-</svg>
+<section class="viewer">
+<canvas id="stage"></canvas>
+<div class="hint" id="hint">Перетаскивайте мышью для вращения · Колесо — масштаб · Нажмите на аппарат</div>
+<div class="toolbar">
+<button id="all" class="active">Общий вид</button><button id="front">Спереди</button><button id="back">Сзади</button><button id="left">Слева</button><button id="right">Справа</button><button id="top">Сверху</button><button id="home">↺ Сброс камеры</button>
+</div>
 </section>
-<section class="panel flow"><div class="step"><b>①</b>Резервуар</div><div class="arrow">➜</div><div class="step"><b>②</b>Фильтрация</div><div class="arrow">➜</div><div class="step"><b>③</b>Насос</div><div class="arrow">➜</div><div class="step"><b>④</b>Розлив</div><div class="arrow">➜</div><div class="step"><b>⑤</b>Укупорка</div><div class="arrow">➜</div><div class="step"><b>✓</b>Готовая вода</div></section>
-<section class="grid">
-<div class="panel card"><h3>Технологический процесс</h3><p>Вода поступает в резервуар, проходит многоступенчатую фильтрацию, насосом подаётся к разливочной машине. После наполнения бутылки поступают на укупорку и конвейер.</p><div class="metric"><span>Температура</span><strong id="temp">24.0 °C</strong></div><div class="metric"><span>Давление</span><strong id="pressure">2.40 bar</strong></div><div class="metric"><span>Наполнение</span><strong id="fill">0 %</strong></div><div class="metric"><span>Готовые бутылки</span><strong id="count">0 шт.</strong></div></div>
-<div class="panel card wide"><h3>Схема технологического процесса</h3><div class="info">Резервуар → фильтры → насос → разливочные головки → укупорочная машина → конвейер готовой продукции.</div><p class="info">На верхней схеме показаны основные аппараты, трубопроводы и движение бутылок. Анимация условная и предназначена для учебной демонстрации.</p><div class="metric"><span>Текущий этап</span><strong id="stage">Подача воды</strong></div><div class="metric"><span>Состояние линии</span><strong class="ok" id="state">РАБОТАЕТ</strong></div></div>
-<div class="panel card"><h3>Состояние оборудования</h3><div class="machine"><span>Резервуар</span><b class="ok">● Работает</b></div><div class="machine"><span>Фильтрация</span><b class="ok">● Работает</b></div><div class="machine"><span>Насос</span><b class="ok">● Работает</b></div><div class="machine"><span>Розлив</span><b class="ok">● Работает</b></div><div class="machine"><span>Укупорка</span><b class="ok">● Работает</b></div></div>
-</section>
-<section class="panel controls"><button class="primary" id="toggle">Ⅱ Пауза</button><button id="reset">↺ Сброс</button><button id="speed">×1 скорость</button><span class="info" style="align-self:center">Мышью можно прокручивать страницу; схема адаптируется под телефон и компьютер.</span></section>
+<aside class="side">
+<section class="panel wide"><h2 id="machineTitle">Весь завод</h2><p id="machineDesc">Полная линия: резервуар → фильтрация → насос → розлив → укупорка → конвейер. Выберите аппарат на сцене или в списке.</p><div class="machine-list" id="machineList">
+<button data-id="tank">1. Резервуар</button><button data-id="filter">2. Фильтры</button><button data-id="pump">3. Насос</button><button data-id="filler">4. Розлив</button><button data-id="capper">5. Укупорка</button><button data-id="conveyor">6. Конвейер</button>
+</div></section>
+<section class="panel"><h2>Производственный цикл</h2><div class="stats"><div class="stat"><span>Температура воды</span><b>24.0 °C</b></div><div class="stat"><span>Давление</span><b>2.4 bar</b></div><div class="stat"><span>Наполнение</span><b id="fill">0%</b></div><div class="stat"><span>Готовые бутылки</span><b id="done">0</b></div></div><p id="stageText">Ожидание бутылок</p><button id="pause">Ⅱ Пауза</button><button id="restart">↺ Перезапуск</button></section>
+<section class="panel"><h2>Этапы работы</h2><div class="steps"><div>① Резервуар хранит исходную воду</div><div>② Фильтры удаляют загрязнения</div><div>③ Насос подаёт очищенную воду</div><div>④ Датчик замечает три бутылки — линия останавливается</div><div>⑤ Три сопла одновременно наполняют бутылки</div><div>⑥ Бутылки переходят к укупорочному аппарату</div><div>⑦ Крышка закрывается на каждой бутылке</div><div>⑧ Готовая партия едет дальше</div></div></section>
+</aside>
 </main>
-<script>
-let active=true,rate=1,seconds=0,done=0,last=performance.now();
-const stages=['Приём воды в резервуар','Фильтрация и очистка','Подача воды насосом','Наполнение бутылок','Закрытие крышек'];
-function update(now){let dt=Math.min((now-last)/1000,.1);last=now;if(active){seconds+=dt*rate;let p=(seconds%14)/14;let idx=p<.18?0:p<.4?1:p<.52?2:p<.8?3:4;document.getElementById('stage').textContent=stages[idx];document.getElementById('fill').textContent=(idx===3?Math.round(((p-.52)/.28)*100):p>.8?100:0)+' %';document.getElementById('temp').textContent=(24+Math.sin(seconds*.2)*.3).toFixed(1)+' °C';document.getElementById('pressure').textContent=(2.4+Math.sin(seconds*.3)*.05).toFixed(2)+' bar';document.getElementById('count').textContent=Math.floor(seconds/3.5)+' шт.';}requestAnimationFrame(update)}
-requestAnimationFrame(update);
-document.getElementById('toggle').onclick=()=>{active=!active;document.getElementById('toggle').textContent=active?'Ⅱ Пауза':'▶ Запуск';document.getElementById('live').textContent=active?'● ПРОИЗВОДСТВО РАБОТАЕТ':'● ЛИНИЯ НА ПАУЗЕ';document.getElementById('state').textContent=active?'РАБОТАЕТ':'ПАУЗА';};
-document.getElementById('reset').onclick=()=>{seconds=0;document.getElementById('count').textContent='0 шт.';document.getElementById('fill').textContent='0 %';};
-document.getElementById('speed').onclick=()=>{rate=rate===1?2:rate===2?.5:1;document.getElementById('speed').textContent='×'+rate+' скорость';};
+<div class="footer">Учебная 3D-симуляция. Модели оборудования условные и демонстрационные; управление реальными промышленными установками не предусмотрено. Для загрузки Three.js при открытии нужен интернет.</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas=document.querySelector('#stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#091b2a');scene.fog=new THREE.Fog('#091b2a',24,48);
+const camera=new THREE.PerspectiveCamera(43,1,.1,100);camera.position.set(13,10,17);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2,0);controls.minDistance=4;controls.maxDistance=30;controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight(0xbdeaff,0x263847,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(8,15,9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const fillLight=new THREE.PointLight(0x3bcfff,35,25);fillLight.position.set(-4,7,5);scene.add(fillLight);
+const steel=new THREE.MeshStandardMaterial({color:0xa9c5d1,metalness:.82,roughness:.27});
+const darkSteel=new THREE.MeshStandardMaterial({color:0x344e5e,metalness:.75,roughness:.35});
+const blue=new THREE.MeshStandardMaterial({color:0x087da8,metalness:.55,roughness:.28});
+const glass=new THREE.MeshPhysicalMaterial({color:0x80dfff,transparent:true,opacity:.23,roughness:.12,metalness:.05,clearcoat:1});
+const waterMat=new THREE.MeshStandardMaterial({color:0x13bde9,transparent:true,opacity:.78,metalness:.12,roughness:.2});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(42,24),new THREE.MeshStandardMaterial({color:'#102b3c',roughness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(42,42,0x24516a,0x16384b);grid.position.y=-.06;scene.add(grid);
+function mat(color,metal=.3,rough=.5){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough})}
+function box(parent,x,y,z,w,h,d,m){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,x,y,z,r1,r2,h,m,seg=32){let o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function pipe(parent,a,b,r=.09,m=steel){let A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);let o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),16),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);return o}
+function label(text,x,y,z){let c=document.createElement('canvas');c.width=512;c.height=96;let ctx=c.getContext('2d');ctx.fillStyle='#061a29dd';ctx.strokeStyle='#51dfff';ctx.lineWidth=5;ctx.roundRect(4,4,504,88,16);ctx.fill();ctx.stroke();ctx.fillStyle='#e9faff';ctx.font='bold 35px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,49);let tex=new THREE.CanvasTexture(c);let s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));s.position.set(x,y,z);s.scale.set(3.2,.6,1);scene.add(s);return s}
+const machines={};
+function register(id,name,desc,group,center){machines[id]={name,desc,group,center:new THREE.Vector3(...center)};group.userData.machineId=id;scene.add(group);label(name,center[0],5.5,center[2]);}
+const tank=new THREE.Group();
+cyl(tank,0,1.8,0,1.25,1.25,3.3,glass);cyl(tank,0,3.5,0,1.25,1.25,.18,steel);cyl(tank,0,.15,0,1.3,1.3,.2,darkSteel);
+let tankWater=cyl(tank,0,1.1,0,1.12,1.12,1.7,waterMat);tankWater.position.y=1.25;
+for(let i=0;i<4;i++){let a=i*Math.PI/2;pipe(tank,[Math.cos(a)*1.2,.3,Math.sin(a)*1.2],[Math.cos(a)*1.5,-.05,Math.sin(a)*1.5],.08,darkSteel)}
+cyl(tank,0,3.75,0,.22,.22,.4,steel);register('tank','Резервуар','Ёмкость для хранения исходной воды перед очисткой. Уровень воды показан голубым объёмом.',tank,[-8,0,0]);
+const filter=new THREE.Group();for(let i=0;i<3;i++){let x=(i-1)*1.05;cyl(filter,x,1.55,0,.42,.42,2.8,steel);cyl(filter,x,1.55,0,.34,.34,2.45,mat(i===0?'#173c51':i===1?'#1d5367':'#164b5c'));cyl(filter,x,3.05,0,.45,.45,.18,blue);cyl(filter,x,.12,0,.45,.45,.18,darkSteel);pipe(filter,[x,3.2,0],[x,.25,0],.025,mat('#54dfff'))}pipe(filter,[-1.55,3.2,0],[1.55,3.2,0],.09,steel);register('filter','Фильтрация','Три условные фильтрующие колонны последовательно очищают воду.',filter,[-4.3,0,0]);
+const pump=new THREE.Group();box(pump,-.1,.65,0,1.8,1.1,1.1,darkSteel);cyl(pump,0,1.35,0,.55,.55,.65,blue);let wheel=cyl(pump,0,1.35,.38,.34,.34,.12,steel);for(let i=0;i<4;i++){let blade=box(pump,0,1.35,.48,.12,.5,.08,mat('#67dfff'));blade.rotation.z=i*Math.PI/2}cyl(pump,0,.15,0,.18,.18,.3,steel);pipe(pump,[-1.1,.9,0],[-1.8,.9,0],.15,steel);pipe(pump,[.8,.9,0],[1.7,.9,0],.15,steel);register('pump','Насос','Центробежный насос подаёт очищенную воду под давлением к станции розлива.',pump,[0,0,0]);
+pump.position.set(0,0,0);machines.pump.center.set(0,0,0);
+const filler=new THREE.Group();box(filler,0,3.3,0,4.1,.25,1.5,darkSteel);for(let x of [-1.5,1.5])for(let z of [-.5,.5])box(filler,x,1.8,z,.12,3,.12,steel);box(filler,0,1.1,0,3.6,.18,1.3,darkSteel);box(filler,0,3.05,0,3.4,.22,1.1,blue);
+let nozzles=[];for(let i=0;i<3;i++){let x=(i-1)*1.05;pipe(filler,[x,3,0],[x,2.15,0],.09,steel);let tip=cyl(filler,x,2.08,0,.14,.1,.18,blue);nozzles.push(tip)}register('filler','Аппарат розлива','Три разливочные головки наполняют три бутылки одновременно после обнаружения датчиком.',filler,[5,0,0]);
+const capper=new THREE.Group();box(capper,0,3.25,0,3.4,.25,1.6,darkSteel);for(let x of [-1.35,1.35])for(let z of [-.55,.55])box(capper,x,1.8,z,.12,2.9,.12,steel);box(capper,0,3,0,3,.25,1.1,blue);let capHeads=[];for(let i=0;i<3;i++){let x=(i-1)*.9;let h=cyl(capper,x,2.45,0,.2,.2,.65,steel);let cap=cyl(capper,x,2.05,0,.19,.19,.12,blue);capHeads.push(h)}register('capper','Укупорочный аппарат','Три головки последовательно опускаются и устанавливают крышку на каждую наполненную бутылку.',capper,[10,0,0]);
+const conveyor=new THREE.Group();box(conveyor,0,.55,0,18,.35,1.8,darkSteel);for(let x=-8.5;x<=8.5;x+=1){cyl(conveyor,x,.52,.0,.1,.1,1.85,steel,16).rotation.x=Math.PI/2}box(conveyor,0,.78,-.85,18,.12,.12,steel);box(conveyor,0,.78,.85,18,.12,.12,steel);register('conveyor','Конвейер','Лента перемещает бутылки между станциями. При розливе и укупорке останавливается.',conveyor,[2,0,2.3]);
+pipe(scene,[-6.8,1.5,0],[-5.7,1.5,0],.13,blue);pipe(scene,[-5.7,1.5,0],[-5.7,3.1,0],.13,blue);pipe(scene,[-5.7,3.1,0],[-3.3,3.1,0],.13,blue);pipe(scene,[-3.3,1.5,0],[-1.2,1.5,0],.13,blue);pipe(scene,[1.1,1.5,0],[3,1.5,0],.13,blue);pipe(scene,[3,1.5,0],[3,2.7,0],.13,blue);pipe(scene,[3,2.7,0],[5,2.7,0],.13,blue);
+const bottleGroup=new THREE.Group();scene.add(bottleGroup);
+function createBottle(){let g=new THREE.Group();let body=new THREE.Mesh(new THREE.CylinderGeometry(.27,.3,1.25,24),glass);body.position.y=.72;g.add(body);let neck=cyl(g,0,1.42,0,.13,.13,.2,glass);let cap=cyl(g,0,1.57,0,.15,.15,.12,blue);let w=cyl(g,0,.55,0,.255,.255,.01,waterMat);g.add(w);g.userData={water:w,cap,body};return g}
+const bottles=[];for(let i=0;i<3;i++){let b=createBottle();b.position.set(3+i*.8,.8,0);bottleGroup.add(b);bottles.push(b)}
+const pickables=Object.values(machines).map(m=>m.group);const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+let selected=null,phase=0,elapsed=0,paused=false,completed=0;
+function selectMachine(id){selected=id;let m=machines[id];document.querySelector('#machineTitle').textContent=m.name;document.querySelector('#machineDesc').textContent=m.desc;focus(m.center,5.8)}
+function focus(target,dist=7){controls.target.copy(target);let dir=new THREE.Vector3(1,.65,1).normalize();camera.position.copy(target).addScaledVector(dir,dist);controls.update()}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>selectMachine(b.dataset.id));
+canvas.addEventListener('pointerdown',e=>{let r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);let hits=raycaster.intersectObjects(pickables,true);if(hits.length){let g=hits[0].object;while(g&&!g.userData.machineId)g=g.parent;if(g)selectMachine(g.userData.machineId)}});
+function view(dir){let target=selected?machines[selected].center:new THREE.Vector3(0,2,0);let d=dir.clone().normalize();camera.position.copy(target).addScaledVector(d,selected?7:19);controls.target.copy(target);controls.update()}
+document.querySelector('#all').onclick=()=>{selected=null;document.querySelector('#machineTitle').textContent='Весь завод';document.querySelector('#machineDesc').textContent='Полная линия: резервуар → фильтрация → насос → розлив → укупорка → конвейер. Выберите аппарат на сцене или в списке.';camera.position.set(13,10,17);controls.target.set(0,2,0);controls.update()};
+document.querySelector('#front').onclick=()=>view(new THREE.Vector3(0,.25,1));document.querySelector('#back').onclick=()=>view(new THREE.Vector3(0,.25,-1));document.querySelector('#left').onclick=()=>view(new THREE.Vector3(-1,.25,0));document.querySelector('#right').onclick=()=>view(new THREE.Vector3(1,.25,0));document.querySelector('#top').onclick=()=>view(new THREE.Vector3(0,1,.01));document.querySelector('#home').onclick=()=>{camera.position.set(13,10,17);controls.target.set(0,2,0);controls.update()};
+function updateBottles(dt){elapsed+=paused?0:dt;let q=elapsed%15;let base=Math.floor(elapsed/15)*3;if(q<3){phase=0;bottles.forEach((b,i)=>{b.position.x=3+i*.8+q*1.15;b.userData.water.scale.y=.01;b.userData.cap.visible=false})}else if(q<4){phase=1;bottles.forEach((b,i)=>b.position.x=6.45+i*.8)}else if(q<7){phase=2;let p=(q-4)/3;bottles.forEach(b=>{b.userData.water.scale.y=Math.max(.01,p*55);b.userData.water.position.y=.15+p*.5})}else if(q<9){phase=3;bottles.forEach((b,i)=>{b.position.x=6.45+i*.8+(q-7)*1.4;b.userData.water.scale.y=55;b.userData.cap.visible=false})}else if(q<12){phase=4;bottles.forEach((b,i)=>{b.position.x=9.25+i*.8;b.userData.cap.visible=(q>9+i*.75)})}else{phase=5;bottles.forEach((b,i)=>{b.position.x=9.25+i*.8+(q-12)*1.4;b.userData.cap.visible=true});}
+let labels=['Бутылки движутся к датчику','Датчик обнаружил три бутылки — конвейер остановлен','Три бутылки наполняются одновременно','Наполнение завершено — бутылки едут к укупорке','Укупорка: крышки закрываются по одной','Готовые бутылки движутся дальше'];document.querySelector('#stageText').textContent=labels[phase];document.querySelector('#fill').textContent=(phase===2?Math.round((q-4)/3*100):phase>=3?100:0)+'%';if(q>14.9&&base+3>completed){completed=base+3;document.querySelector('#done').textContent=completed}capHeads.forEach((h,i)=>{h.position.y=phase===4&&q>9+i*.75&&q<10+i*.75?1.9:2.45})}
+let last=performance.now();function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-last)/1000,.05);last=now;updateBottles(dt);controls.update();let w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}renderer.render(scene,camera)}requestAnimationFrame(animate);
+document.querySelector('#pause').onclick=()=>{paused=!paused;document.querySelector('#pause').textContent=paused?'▶ Продолжить':'Ⅱ Пауза';document.querySelector('#live').textContent=paused?'● ПАУЗА':'● ЛИНИЯ РАБОТАЕТ'};
+document.querySelector('#restart').onclick=()=>{elapsed=0;completed=0;document.querySelector('#done').textContent='0';};
 </script>
 </body></html>
