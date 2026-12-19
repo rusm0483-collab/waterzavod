@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART WATER FACTORY — интерактивная схема</title>
+<style>
+:root{--bg:#071522;--panel:#0c2030;--line:#13c9f5;--cyan:#39dcff;--green:#27e28a;--muted:#a9c2d2;--yellow:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#173b52 0,#071522 60%);color:#effaff;font:15px/1.45 Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 24px;border-bottom:1px solid #1b536c;background:#061421eF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:clamp(18px,3vw,27px)}.sub{color:var(--muted);font-size:13px;margin-top:3px}.live{color:var(--green);font-weight:800;white-space:nowrap}
+main{max-width:1500px;margin:auto;padding:18px}.panel{background:linear-gradient(145deg,#0d2638,#081a29);border:1px solid #16718e;border-radius:15px;box-shadow:0 12px 35px #0005}
+.hero{padding:10px;overflow:hidden}.hero h2{margin:10px 12px;color:#70e5ff;font-size:18px}.factory{width:100%;height:auto;display:block;min-height:250px}
+.flow{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:14px;margin-top:12px}.step{flex:1;min-width:115px;text-align:center;color:#dff8ff;font-weight:700}.step b{display:block;color:var(--cyan);font-size:23px}.arrow{color:#21dfff;font-size:25px}
+.grid{display:grid;grid-template-columns:1.1fr 2fr 1.1fr;gap:12px;margin-top:12px}.card{padding:16px}.card h3{margin:0 0 10px;color:#6fe3ff}.metric{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff19}.metric strong{color:white}.machine{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff19}.ok{color:var(--green);font-weight:bold}.info{color:var(--muted);font-size:13px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;padding:14px;margin-top:12px}button{border:1px solid #2acdf4;background:#103b54;color:white;border-radius:9px;padding:11px 16px;font-weight:bold;font-size:14px;cursor:pointer}button:hover{background:#126180}button.primary{background:#087da4}
+svg text{font-family:Arial,sans-serif}.water{stroke-dasharray:15 13;animation:flow 1s linear infinite}.water2{stroke-dasharray:9 14;animation:flow .8s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}
+.bottle{animation:conveyor 7s linear infinite}.bottle:nth-of-type(2){animation-delay:-1.4s}.bottle:nth-of-type(3){animation-delay:-2.8s}.bottle:nth-of-type(4){animation-delay:-4.2s}.bottle:nth-of-type(5){animation-delay:-5.6s}
+.fill{transform-origin:bottom;animation:fillup 7s ease-in-out infinite}@keyframes fillup{0%,28%{transform:scaleY(.03)}48%,100%{transform:scaleY(1)}}@keyframes conveyor{0%{transform:translateX(0)}100%{transform:translateX(155px)}}
+.pump{transform-origin:540px 300px;animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}@media(max-width:600px){header{padding:13px;align-items:flex-start;flex-direction:column}.live{font-size:12px}main{padding:9px}.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.flow{justify-content:flex-start}.step{min-width:28%}.arrow{display:none}.card{padding:13px}.factory{min-height:0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">💧 SMART WATER FACTORY</div><div class="sub">Интерактивная схема линии производства питьевой воды</div></div><div class="live" id="live">● ПРОИЗВОДСТВО РАБОТАЕТ</div></header>
+<main>
+<section class="panel hero">
+<h2>3D-подобная визуальная схема оборудования и технологического процесса</h2>
+<svg class="factory" viewBox="0 0 1200 470" role="img" aria-label="Резервуар, фильтры, насос, розлив, укупорка и конвейер">
+<defs>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e7f4f8"/><stop offset=".22" stop-color="#7897a8"/><stop offset=".5" stop-color="#d8e5e9"/><stop offset="1" stop-color="#395667"/></linearGradient>
+ <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#bdefff" stop-opacity=".5"/><stop offset="1" stop-color="#007fae" stop-opacity=".18"/></linearGradient>
+ <linearGradient id="waterfill" x2="0" y2="1"><stop stop-color="#50e9ff"/><stop offset="1" stop-color="#0076c2"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="0" y="0" width="1200" height="470" rx="12" fill="#081b2a"/>
+<path d="M0 390H1200M0 405H1200" stroke="#274b5d" stroke-width="2"/>
+<g opacity=".2" stroke="#4d879c"><path d="M0 70H1200M0 150H1200M0 230H1200M0 310H1200"/><path d="M100 0V390M250 0V390M400 0V390M550 0V390M700 0V390M850 0V390M1000 0V390M1150 0V390"/></g>
+<!-- labels -->
+<g fill="#dff8ff" font-size="17" font-weight="bold"><text x="80" y="38">1. РЕЗЕРВУАР</text><text x="300" y="38">2. ФИЛЬТРАЦИЯ</text><text x="510" y="38">3. НАСОС</text><text x="700" y="38">4. РОЗЛИВ</text><text x="970" y="38">5. УКУПОРКА</text></g>
+<!-- tank -->
+<g><ellipse cx="145" cy="118" rx="72" ry="18" fill="url(#steel)" stroke="#d5f6ff" stroke-width="3"/><path d="M73 118V322Q145 356 217 322V118" fill="url(#tank)" stroke="#b8dce9" stroke-width="4"/><ellipse cx="145" cy="322" rx="72" ry="18" fill="#59798b" stroke="#c9e9f4" stroke-width="3"/><path d="M78 225Q145 213 212 225V319Q145 345 78 319Z" fill="url(#waterfill)" opacity=".82"/><path d="M80 225Q145 212 210 225" stroke="#a9f7ff" stroke-width="3" fill="none"/><rect x="129" y="83" width="32" height="23" rx="5" fill="#607f90"/><path d="M145 80V62" stroke="#b8dce9" stroke-width="8"/><path d="M110 340V370M180 340V370" stroke="#b7cbd4" stroke-width="8"/></g>
+<!-- pipe tank to filters -->
+<path d="M217 260H255V190H286" fill="none" stroke="#147a9b" stroke-width="17"/><path class="water" d="M217 260H255V190H286" fill="none" stroke="#49eaff" stroke-width="5" filter="url(#glow)"/>
+<!-- filters -->
+<g><path d="M286 145H430" stroke="#a9c7d4" stroke-width="10"/><g><rect x="294" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="300" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/><rect x="350" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="356" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/><rect x="406" y="158" width="37" height="174" rx="15" fill="url(#steel)" stroke="#d7f5ff" stroke-width="3"/><rect x="412" y="198" width="25" height="125" rx="9" fill="#13b9e6" opacity=".65"/></g><path d="M286 145V160M331 145V160M387 145V160M443 145V160" stroke="#cce6ee" stroke-width="8"/><path d="M286 332H443" stroke="#9ab9c8" stroke-width="8"/></g>
+<path d="M443 250H485" stroke="#147a9b" stroke-width="17"/><path class="water" d="M443 250H485" stroke="#49eaff" stroke-width="5" fill="none" filter="url(#glow)"/>
+<!-- pump -->
+<g><rect x="484" y="260" width="112" height="65" rx="12" fill="#27475a" stroke="#9dc4d5" stroke-width="3"/><rect x="503" y="215" width="74" height="55" rx="12" fill="#0876b8" stroke="#a9eaff" stroke-width="3"/><circle cx="540" cy="242" r="25" fill="#12364e" stroke="#8ceaff" stroke-width="4"/><g class="pump" stroke="#62e6ff" stroke-width="7"><path d="M540 221V263M519 242H561M525 227L555 257M555 227L525 257"/></g><circle cx="540" cy="242" r="7" fill="#d8fbff"/></g>
+<path d="M596 250H665" stroke="#147a9b" stroke-width="17"/><path class="water" d="M596 250H665" stroke="#49eaff" stroke-width="5" fill="none" filter="url(#glow)"/>
+<!-- filling machine frame -->
+<g><path d="M676 120V345M875 120V345M676 120H875" stroke="url(#steel)" stroke-width="15" fill="none"/><rect x="690" y="135" width="170" height="22" rx="5" fill="#59798b"/><rect x="688" y="335" width="180" height="18" rx="5" fill="#7898a8"/><g fill="#9ccbd9" stroke="#e5fbff" stroke-width="2"><path d="M713 158V208M758 158V208M803 158V208M848 158V208" stroke-width="9"/></g><g fill="#0d90c6"><path d="M708 206H718V245H708ZM753 206H763V245H753ZM798 206H808V245H798ZM843 206H853V245H843Z"/></g></g>
+<!-- conveyor -->
+<rect x="665" y="353" width="510" height="26" rx="8" fill="#38586a" stroke="#9ab8c6" stroke-width="3"/><path d="M680 366H1160" stroke="#a8d4e1" stroke-width="4" stroke-dasharray="14 9"/>
+<!-- bottles animated group -->
+<g class="bottle"><g transform="translate(690 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
+<g class="bottle"><g transform="translate(750 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
+<g class="bottle"><g transform="translate(810 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
+<g class="bottle"><g transform="translate(870 0)"><path d="M0 278H29V293H35V350H-6V293H0Z" fill="#b4edff" fill-opacity=".22" stroke="#bcefff" stroke-width="3"/><path class="fill" d="M-3 310H32V346H-3Z" fill="url(#waterfill)"/><rect x="5" y="268" width="18" height="12" rx="3" fill="#159bd1" stroke="#c5f6ff"/></g></g>
+<!-- capper head -->
+<g><path d="M978 118V260M1080 118V260M978 118H1080" stroke="url(#steel)" stroke-width="14" fill="none"/><rect x="1007" y="158" width="45" height="48" rx="7" fill="#708f9e" stroke="#dff7ff" stroke-width="3"/><path d="M1029 205V278" stroke="#d9eff5" stroke-width="10"/><rect x="1016" y="275" width="26" height="13" rx="4" fill="#168bc2" stroke="#d8f8ff" stroke-width="2"/><path d="M995 295H1063" stroke="#5c8295" stroke-width="7"/></g>
+<!-- output cases -->
+<g fill="#23506a" stroke="#6ccfe8" stroke-width="2"><path d="M1090 285H1150V345H1090Z"/><path d="M1090 285L1120 266L1150 285"/></g>
+<g fill="#bceeff" font-size="13"><text x="110" y="410">Приём и хранение</text><text x="310" y="410">Очистка воды</text><text x="500" y="410">Подача воды</text><text x="710" y="410">Наполнение</text><text x="990" y="410">Закрытие крышек</text></g>
+</svg>
+</section>
+<section class="panel flow"><div class="step"><b>①</b>Резервуар</div><div class="arrow">➜</div><div class="step"><b>②</b>Фильтрация</div><div class="arrow">➜</div><div class="step"><b>③</b>Насос</div><div class="arrow">➜</div><div class="step"><b>④</b>Розлив</div><div class="arrow">➜</div><div class="step"><b>⑤</b>Укупорка</div><div class="arrow">➜</div><div class="step"><b>✓</b>Готовая вода</div></section>
+<section class="grid">
+<div class="panel card"><h3>Технологический процесс</h3><p>Вода поступает в резервуар, проходит многоступенчатую фильтрацию, насосом подаётся к разливочной машине. После наполнения бутылки поступают на укупорку и конвейер.</p><div class="metric"><span>Температура</span><strong id="temp">24.0 °C</strong></div><div class="metric"><span>Давление</span><strong id="pressure">2.40 bar</strong></div><div class="metric"><span>Наполнение</span><strong id="fill">0 %</strong></div><div class="metric"><span>Готовые бутылки</span><strong id="count">0 шт.</strong></div></div>
+<div class="panel card wide"><h3>Схема технологического процесса</h3><div class="info">Резервуар → фильтры → насос → разливочные головки → укупорочная машина → конвейер готовой продукции.</div><p class="info">На верхней схеме показаны основные аппараты, трубопроводы и движение бутылок. Анимация условная и предназначена для учебной демонстрации.</p><div class="metric"><span>Текущий этап</span><strong id="stage">Подача воды</strong></div><div class="metric"><span>Состояние линии</span><strong class="ok" id="state">РАБОТАЕТ</strong></div></div>
+<div class="panel card"><h3>Состояние оборудования</h3><div class="machine"><span>Резервуар</span><b class="ok">● Работает</b></div><div class="machine"><span>Фильтрация</span><b class="ok">● Работает</b></div><div class="machine"><span>Насос</span><b class="ok">● Работает</b></div><div class="machine"><span>Розлив</span><b class="ok">● Работает</b></div><div class="machine"><span>Укупорка</span><b class="ok">● Работает</b></div></div>
+</section>
+<section class="panel controls"><button class="primary" id="toggle">Ⅱ Пауза</button><button id="reset">↺ Сброс</button><button id="speed">×1 скорость</button><span class="info" style="align-self:center">Мышью можно прокручивать страницу; схема адаптируется под телефон и компьютер.</span></section>
+</main>
+<script>
+let active=true,rate=1,seconds=0,done=0,last=performance.now();
+const stages=['Приём воды в резервуар','Фильтрация и очистка','Подача воды насосом','Наполнение бутылок','Закрытие крышек'];
+function update(now){let dt=Math.min((now-last)/1000,.1);last=now;if(active){seconds+=dt*rate;let p=(seconds%14)/14;let idx=p<.18?0:p<.4?1:p<.52?2:p<.8?3:4;document.getElementById('stage').textContent=stages[idx];document.getElementById('fill').textContent=(idx===3?Math.round(((p-.52)/.28)*100):p>.8?100:0)+' %';document.getElementById('temp').textContent=(24+Math.sin(seconds*.2)*.3).toFixed(1)+' °C';document.getElementById('pressure').textContent=(2.4+Math.sin(seconds*.3)*.05).toFixed(2)+' bar';document.getElementById('count').textContent=Math.floor(seconds/3.5)+' шт.';}requestAnimationFrame(update)}
+requestAnimationFrame(update);
+document.getElementById('toggle').onclick=()=>{active=!active;document.getElementById('toggle').textContent=active?'Ⅱ Пауза':'▶ Запуск';document.getElementById('live').textContent=active?'● ПРОИЗВОДСТВО РАБОТАЕТ':'● ЛИНИЯ НА ПАУЗЕ';document.getElementById('state').textContent=active?'РАБОТАЕТ':'ПАУЗА';};
+document.getElementById('reset').onclick=()=>{seconds=0;document.getElementById('count').textContent='0 шт.';document.getElementById('fill').textContent='0 %';};
+document.getElementById('speed').onclick=()=>{rate=rate===1?2:rate===2?.5:1;document.getElementById('speed').textContent='×'+rate+' скорость';};
+</script>
+</body></html>
